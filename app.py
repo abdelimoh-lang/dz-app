@@ -19,88 +19,161 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 
+    :root {
+        --ink: #0a2e25; --ink-2: #123f33; --emerald: #0f8a5f; --emerald-d: #0a6b4a;
+        --amber: #f0b429; --flag: #d52b1e; --bg: #eef3f0; --card: #ffffff;
+        --text: #10231c; --muted: #6b7f77; --line: #dde7e2;
+        --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f0b429' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    html, body, .stApp, .stMarkdown, .stMarkdown p, label, input, textarea, button,
+    .stSelectbox, .stMultiSelect, .stRadio, .stAlert, .stExpander, .stTabs {
+        font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif !important;
+    }
     .stMarkdown, .stMarkdown p, label, .stTextInput input, .stTextArea textarea,
     .stNumberInput input, .stSelectbox, .stMultiSelect, .stRadio, .stAlert,
-    .stExpander, .stTabs, h1, h2, h3, h4 {
-        font-family: 'Tajawal', sans-serif !important;
-        direction: rtl; text-align: right;
+    .stExpander, .stTabs, h1, h2, h3, h4 { direction: rtl; text-align: right; }
+    h1, h2, h3, h4, .page-title, .brand-name, .dz-big, .fun-val, .insight .pct, .dz-title {
+        font-family: 'Changa', 'IBM Plex Sans Arabic', sans-serif !important;
     }
-    .stApp { background: #f1f2f4; }
-    .block-container { padding-top: 2.2rem; max-width: 1280px; }
-    section[data-testid="stSidebar"] { background: #ffffff !important; border-left: 1px solid #e7e9ee; }
 
-    .page-title { font-size: 44px; font-weight: 800; color: #0f172a; margin: 0 0 4px 0; line-height: 1.15; }
-    .page-sub { font-size: 15px; color: #8a94a6; margin-bottom: 22px; }
+    .stApp { background: var(--bg); color: var(--text); }
+    .block-container { padding-top: 4.6rem; max-width: 1280px; }
+    header[data-testid="stHeader"] { background: transparent; }
 
+    /* ---------- الشريط الجانبي: اللمسة المميزة ---------- */
+    section[data-testid="stSidebar"] {
+        background: var(--ink) var(--star) !important; border-left: none;
+    }
+    section[data-testid="stSidebar"] * { color: #e7f3ee; }
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 { color: #fff !important; }
+    section[data-testid="stSidebar"] .stRadio label {
+        padding: 10px 14px; border-radius: 14px; margin-bottom: 4px; width: 100%;
+        transition: background .15s ease;
+    }
+    section[data-testid="stSidebar"] .stRadio label:hover { background: rgba(255,255,255,.07); }
+    section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
+        background: var(--amber); }
+    section[data-testid="stSidebar"] .stRadio label:has(input:checked) * { color: var(--ink) !important; font-weight: 700; }
+    section[data-testid="stSidebar"] .stButton>button {
+        background: transparent !important; border: 1.5px solid rgba(255,255,255,.35) !important;
+        color: #fff !important; box-shadow: none;
+    }
+    section[data-testid="stSidebar"] .stButton>button:hover {
+        background: rgba(255,255,255,.1) !important; transform: none; }
+
+    /* ---------- العناوين ---------- */
+    .page-title { font-size: 40px; font-weight: 800; color: var(--ink); margin: 0 0 4px 0; line-height: 1.2; }
+    .page-sub { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .logo { width: 56px; height: 56px; border-radius: 16px; color: var(--ink); font-size: 32px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; font-family: 'Changa', sans-serif;
+            background: var(--amber); box-shadow: 0 10px 22px -10px rgba(240,180,41,.9); }
+    .brand-name { font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .brand-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+    /* ---------- البطاقات ---------- */
     .dz-card, .insight { box-sizing: border-box; }
     .dz-card {
-        background: #fff; border-radius: 26px; padding: 22px 24px; height: 100%;
-        border: 1px solid #eceef2;
-        box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 32px -16px rgba(15,23,42,.18);
+        background: var(--card); border-radius: 22px; padding: 22px 24px; height: 100%;
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 28px -18px rgba(10,46,37,.28);
     }
-    .dz-title { font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 14px;
+    .dz-title { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 14px;
                 display: flex; justify-content: space-between; align-items: center; }
-    .dz-sub { color: #8a94a6; font-size: 13px; font-weight: 500; }
-    .dz-big { font-size: 46px; font-weight: 800; line-height: 1.1; color: #0f172a; }
+    .dz-sub { color: var(--muted); font-size: 13px; font-weight: 500; }
+    .dz-big { font-size: 44px; font-weight: 800; line-height: 1.1; color: var(--ink); }
     .dz-delta { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px;
-                border-radius: 99px; background: #dcfce7; color: #15803d; margin-right: 8px; }
-    .dz-delta.neg { background: #fee2e2; color: #b91c1c; }
+                border-radius: 99px; background: #dff5ea; color: var(--emerald-d); margin-right: 8px; }
+    .dz-delta.neg { background: #fde4e1; color: var(--flag); }
     .dz-gap { height: 16px; }
 
     .fun-row { display: flex; gap: 10px; align-items: flex-end; direction: rtl; }
     .fun-col { flex: 1; text-align: right; }
-    .fun-label { font-size: 12px; color: #9aa3b2; font-weight: 500; }
-    .fun-val { font-size: 26px; font-weight: 800; color: #b9c0cd; }
-    .fun-col.hi .fun-val { color: #0f172a; }
+    .fun-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .fun-val { font-size: 26px; font-weight: 800; color: #b7c7bf; }
+    .fun-col.hi .fun-val { color: var(--ink); }
     .fun-track { height: 160px; display: flex; align-items: flex-end; margin-top: 8px; }
-    .fun-bar { width: 100%; border-radius: 12px 12px 0 0;
-               background: repeating-linear-gradient(135deg, #0f8a5f 0 5px, #d6f3e6 5px 8px); }
-    .fun-bar.solid { background: linear-gradient(180deg, #34d399, #047857);
-                     box-shadow: 0 10px 26px -8px rgba(4,120,87,.55); }
+    .fun-bar { width: 100%; border-radius: 10px 10px 0 0;
+               background: repeating-linear-gradient(135deg, var(--emerald) 0 5px, #d3eee2 5px 8px); }
+    .fun-bar.solid { background: var(--emerald); box-shadow: 0 10px 24px -10px rgba(15,138,95,.7); }
+    .fun-bar.neg { background: repeating-linear-gradient(135deg, var(--flag) 0 5px, #fbdcd9 5px 8px); }
+    .fun-col.negv .fun-val { color: var(--flag); }
 
     .sr { margin-bottom: 16px; }
-    .sr-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; color: #0f172a; }
-    .sr-top b { font-weight: 800; }
-    .sr-track { height: 11px; border-radius: 99px; background: #eef0f4; overflow: hidden; }
+    .sr-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; color: var(--text); }
+    .sr-top b { font-weight: 700; }
+    .sr-track { height: 11px; border-radius: 99px; background: #e8efeb; overflow: hidden; }
     .sr-fill { height: 100%; border-radius: 99px; }
 
     .dot-row { display: flex; gap: 8px; align-items: flex-end; height: 100px; direction: rtl; margin: 14px 0 6px; }
     .dot-col { display: flex; flex-direction: column-reverse; gap: 4px; align-items: center; flex: 1; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #bfe3c8; }
-    .dot.on { background: #16a34a; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #cfe6da; }
+    .dot.on { background: var(--emerald); }
     .dot-labs { display: flex; gap: 8px; direction: rtl; }
-    .dot-labs span { flex: 1; text-align: center; font-size: 10px; color: #9aa3b2; }
-    .peak { display: inline-block; font-size: 12px; background: #fff; border: 1px solid #e7e9ee; border-radius: 99px;
-            padding: 3px 12px; box-shadow: 0 6px 16px -8px rgba(15,23,42,.25); color: #334155; }
+    .dot-labs span { flex: 1; text-align: center; font-size: 10px; color: var(--muted); }
+    .peak { display: inline-block; font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 99px;
+            padding: 3px 12px; color: var(--text); }
 
-    .insight { border-radius: 26px; padding: 26px; height: 100%; color: #fff;
-               background: linear-gradient(135deg, #f6c453 0%, #1fa971 52%, #053b2a 100%);
-               box-shadow: 0 18px 40px -18px rgba(5,59,42,.6); }
-    .insight .pill { display: inline-block; background: rgba(255,255,255,.22); border-radius: 99px;
-                     padding: 3px 14px; font-size: 12px; margin-bottom: 18px; }
-    .insight .pct { font-size: 60px; font-weight: 800; line-height: 1; }
+    /* بطاقة الخلاصة: حبر داكن بنمط النجمة، رقم كهرماني */
+    .insight { border-radius: 22px; padding: 26px; height: 100%; color: #fff;
+               background: var(--ink) var(--star);
+               box-shadow: 0 18px 40px -20px rgba(10,46,37,.8); }
+    .insight .pill { display: inline-block; background: rgba(240,180,41,.18); color: var(--amber);
+                     border-radius: 99px; padding: 3px 14px; font-size: 12px; margin-bottom: 18px; }
+    .insight .pct { font-size: 60px; font-weight: 800; line-height: 1; color: var(--amber); }
     .insight .txt { font-size: 16px; font-weight: 700; margin-top: 12px; }
-    .insight .sub { font-size: 13px; opacity: .85; margin-top: 6px; }
+    .insight .sub { font-size: 13px; opacity: .8; margin-top: 6px; }
 
+    /* ---------- أزرار ومدخلات ---------- */
     .stButton>button {
-        width: 100%; background: #0b1f17 !important; color: #fff !important; font-weight: 700 !important;
-        border-radius: 999px !important; border: none !important; padding: 10px 22px !important;
-        box-shadow: 0 10px 20px -10px rgba(17,24,39,.6); transition: all .2s ease !important;
+        width: 100%; background: var(--ink) !important; color: #fff !important; font-weight: 700 !important;
+        border-radius: 14px !important; border: none !important; padding: 10px 22px !important;
+        box-shadow: 0 10px 20px -12px rgba(10,46,37,.7); transition: all .2s ease !important;
     }
-    .stButton>button:hover { background: #0f8a5f !important; transform: translateY(-1px); }
-    .fun-bar.neg { background: repeating-linear-gradient(135deg, #e11d48 0 5px, #fde2e8 5px 8px); }
-    .fun-col.negv .fun-val { color: #e11d48; }
-    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-    .logo { width: 56px; height: 56px; border-radius: 18px; color: #fff; font-size: 32px; font-weight: 800;
-            display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #34d399, #047857);
-            box-shadow: 0 12px 24px -10px rgba(4,120,87,.7); }
-    .brand-name { font-size: 30px; font-weight: 800; color: #0b1f17; line-height: 1.1; }
-    .brand-sub { font-size: 14px; color: #8a94a6; margin-top: 2px; }
-    .stDataFrame { border-radius: 18px; overflow: hidden; border: 1px solid #e7e9ee; }
-    div[data-testid="stExpander"] { background: #fff; border-radius: 22px; border: 1px solid #eceef2; }
+    .stButton>button:hover { background: var(--emerald) !important; transform: translateY(-1px); }
+    .stNumberInput input, .stTextInput input, .stTextArea textarea { border-radius: 12px !important; }
+    div[data-baseweb="input"], div[data-baseweb="select"] > div, div[data-baseweb="base-input"] {
+        border-radius: 12px !important; background: #fff !important; }
+    :focus-visible { outline: 2px solid var(--amber) !important; outline-offset: 2px; }
+    input[type="radio"], input[type="checkbox"] { accent-color: var(--emerald); }
+    .stDataFrame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    div[data-testid="stExpander"] { background: #fff; border-radius: 18px; border: 1px solid var(--line); }
+
+
+    /* ---------- شريط الترحيب وبطاقات المنتجات ---------- */
+    .hero { box-sizing: border-box; border-radius: 24px; padding: 28px 30px; color: #fff; margin-bottom: 18px;
+            background: var(--ink) var(--star); display: flex; justify-content: space-between;
+            align-items: center; gap: 20px; flex-wrap: wrap; direction: rtl;
+            box-shadow: 0 18px 40px -22px rgba(10,46,37,.9); }
+    .hero .h-title { font-family: 'Changa', sans-serif; font-size: 28px; font-weight: 800; }
+    .hero .h-sub { font-size: 14px; opacity: .8; margin-top: 4px; }
+    .hero .h-num { font-family: 'Changa', sans-serif; font-size: 44px; font-weight: 800; color: var(--amber);
+                   direction: ltr; line-height: 1; }
+    .hero .h-lab { font-size: 12px; opacity: .8; margin-top: 4px; text-align: left; }
+    .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; direction: rtl; }
+    .pcard { box-sizing: border-box; background: #fff; border: 1px solid var(--line); border-radius: 20px;
+             padding: 16px; position: relative; box-shadow: 0 10px 24px -18px rgba(10,46,37,.35); }
+    .pcard .p-ico { height: 64px; border-radius: 14px; margin-bottom: 12px; display: flex; align-items: center;
+                    justify-content: center; font-family: 'Changa', sans-serif; font-size: 30px; font-weight: 800;
+                    color: var(--emerald-d); background: #e6f4ed var(--star); }
+    .pcard .p-name { font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.35; min-height: 40px; }
+    .pcard .p-price { font-family: 'Changa', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink);
+                      direction: ltr; text-align: right; margin-top: 6px; }
+    .pcard .p-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pcard .badge { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700;
+                    padding: 3px 10px; border-radius: 99px; background: #dff5ea; color: var(--emerald-d); }
+    .pcard .badge.low { background: #fdf0cf; color: #8a6200; }
+    .pcard .badge.out { background: #fde4e1; color: var(--flag); }
+
+    @media (max-width: 640px) {
+        .block-container { padding-top: 4rem; }
+        .page-title { font-size: 30px; } .dz-big { font-size: 34px; }
+        .insight .pct { font-size: 48px; }
+    }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -358,6 +431,35 @@ def insight_card(pct_text: str, headline: str, sub: str) -> str:
              f'<div class="txt">{escape(headline)}</div><div class="sub">{escape(sub)}</div></div>')
 
 
+def hero_card(title: str, sub: str, number: str, label: str) -> str:
+    return h(f"""
+        <div class="hero">
+            <div><div class="h-title">{escape(title)}</div><div class="h-sub">{escape(sub)}</div></div>
+            <div><div class="h-num">{escape(number)}</div><div class="h-lab">{escape(label)}</div></div>
+        </div>""")
+
+
+def product_grid(inv) -> str:
+    cards = []
+    for _, r in inv.iterrows():
+        name, qty = str(r["اسم المنتج"]), int(r["الكمية المتوفرة"])
+        buy, sell = int(r["سعر الشراء بالجملة (DA)"]), int(r["سعر البيع المقترح (DA)"])
+        if qty <= 0:
+            badge, cls = "نفد", "out"
+        elif qty <= 5:
+            badge, cls = f"كمية قليلة ({qty})", "low"
+        else:
+            badge, cls = "متوفر", ""
+        margin = int(round((sell - buy) * 100 / sell)) if sell > 0 else 0
+        cards.append(
+            f'<div class="pcard"><span class="badge {cls}">{badge}</span>'
+            f'<div class="p-ico">{escape(name[:1])}</div>'
+            f'<div class="p-name">{escape(name)}</div>'
+            f'<div class="p-price">{sell:,} DA</div>'
+            f'<div class="p-meta"><span>الكمية: {qty}</span><span>هامش {margin}%</span></div></div>')
+    return '<div class="pgrid">' + "".join(cards) + "</div>"
+
+
 def page_head(title: str, sub: str = "") -> None:
     st.markdown(h(f'<div class="page-title" style="font-size:32px">{escape(title)}</div>'
                   f'<div class="page-sub">{escape(sub)}</div>'), unsafe_allow_html=True)
@@ -425,6 +527,9 @@ if st.session_state.get("auth_ok"):
 def page_inventory():
     page_head("إدارة المخزون", "أضف منتجاتك وتابع الكميات وقيمة المخزون")
     inv_all = load_inventory()
+    _val = int((inv_all["الكمية المتوفرة"] * inv_all["سعر الشراء بالجملة (DA)"]).sum()) if not inv_all.empty else 0
+    st.markdown(hero_card("مخزونك اليوم", f"{len(inv_all)} منتج مسجّل", f"{_val:,} DA", "قيمة المخزون بسعر الشراء"),
+                unsafe_allow_html=True)
     low_n = int((inv_all["الكمية المتوفرة"] <= 5).sum()) if not inv_all.empty else 0
     stock_value = int((inv_all["الكمية المتوفرة"] * inv_all["سعر الشراء بالجملة (DA)"]).sum()) if not inv_all.empty else 0
     k1, k2, k3, k4 = st.columns(4)
@@ -465,13 +570,10 @@ def page_inventory():
         st.info("المخزون فارغ حالياً. أضف منتجاتك الأولى من النموذج أعلاه.")
         return
 
-    for _, row in inv[inv["الكمية المتوفرة"] <= 5].iterrows():
-        if row["الكمية المتوفرة"] <= 0:
-            st.error(f"⛔ المنتج **'{row['اسم المنتج']}'** نفد من المخزون!")
-        else:
-            st.warning(f"⚠️ المنتج **'{row['اسم المنتج']}'** تبقى منه **{row['الكمية المتوفرة']}** قطع فقط!")
-
-    st.dataframe(inv, use_container_width=True)
+    st.markdown(product_grid(inv), unsafe_allow_html=True)
+    gap()
+    with st.expander("عرض الجدول الكامل"):
+        st.dataframe(inv, use_container_width=True)
     value = int((inv["الكمية المتوفرة"] * inv["سعر الشراء بالجملة (DA)"]).sum())
     st.caption(f"💼 قيمة المخزون بسعر الشراء: **{value:,} DA**")
 
