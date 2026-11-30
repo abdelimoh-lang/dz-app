@@ -19,169 +19,165 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800&display=swap');
 
     :root {
-        --ink: #0a2e25; --ink-2: #123f33; --emerald: #0f8a5f; --emerald-d: #0a6b4a;
-        --amber: #f0b429; --flag: #d52b1e; --bg: #eef3f0; --card: #ffffff;
-        --text: #10231c; --muted: #6b7f77; --line: #dde7e2;
-        --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f0b429' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+        --violet: #E5322D; --violet-d: #A8201B; --coral: #FF8A3D; --sun: #FFC233; --mint: #1FC8A0;
+        --sky: #38B6FF; --ink: #2A1A19; --muted: #8A6F6C; --bg: #FFF4E8; --card: #ffffff; --line: #FFDDD9;
+        --p1: #FFE6E4; --p2: #DDF8F0; --p3: #FFF1CC; --p4: #FFE9D6; --p5: #DDF1FF;
     }
 
     html, body, .stApp, .stMarkdown, .stMarkdown p, label, input, textarea, button,
     .stSelectbox, .stMultiSelect, .stRadio, .stAlert, .stExpander, .stTabs {
-        font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif !important;
+        font-family: 'Cairo', 'Tajawal', sans-serif !important;
     }
     .stMarkdown, .stMarkdown p, label, .stTextInput input, .stTextArea textarea,
     .stNumberInput input, .stSelectbox, .stMultiSelect, .stRadio, .stAlert,
     .stExpander, .stTabs, h1, h2, h3, h4 { direction: rtl; text-align: right; }
-    h1, h2, h3, h4, .page-title, .brand-name, .dz-big, .fun-val, .insight .pct, .dz-title {
-        font-family: 'Changa', 'IBM Plex Sans Arabic', sans-serif !important;
+    h1, h2, h3, h4, .page-title, .brand-name, .dz-big, .fun-val, .insight .pct, .dz-title,
+    .hero .h-title, .hero .h-num, .pcard .p-price, .pcard .p-ico, .logo {
+        font-family: 'Lalezar', 'Cairo', sans-serif !important; font-weight: 400 !important; letter-spacing: 0;
     }
 
-    .stApp { background: var(--bg); color: var(--text); }
+    .stApp { background: var(--bg); color: var(--ink); }
     .block-container { padding-top: 4.6rem; max-width: 1280px; }
     header[data-testid="stHeader"] { background: transparent; }
 
-    /* ---------- الشريط الجانبي: اللمسة المميزة ---------- */
-    section[data-testid="stSidebar"] {
-        background: var(--ink) var(--star) !important; border-left: none;
-    }
-    section[data-testid="stSidebar"] * { color: #e7f3ee; }
-    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2,
-    section[data-testid="stSidebar"] h3 { color: #fff !important; }
-    section[data-testid="stSidebar"] .stRadio > label p { font-size: 12px; opacity: .6; letter-spacing: 0; }
-    section[data-testid="stSidebar"] .stRadio [role="radiogroup"] { gap: 6px; }
+    /* ---------- الشريط الجانبي: فاتح ومرح ---------- */
+    section[data-testid="stSidebar"] { background: #FFFAF3 !important; border-left: 3px solid var(--line); }
+    section[data-testid="stSidebar"] * { color: var(--ink); }
+    section[data-testid="stSidebar"] h3 { font-size: 24px; }
+    section[data-testid="stSidebar"] .stRadio > label p { font-size: 13px; color: var(--muted); }
+    section[data-testid="stSidebar"] .stRadio [role="radiogroup"] { gap: 8px; }
     section[data-testid="stSidebar"] .stRadio label {
-        padding: 13px 16px; border-radius: 16px; width: 100%; cursor: pointer; position: relative;
-        background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
-        transition: background .15s ease, transform .15s ease;
+        padding: 12px 16px; border-radius: 18px; width: 100%; cursor: pointer;
+        background: var(--bg); border: 2px solid transparent;
+        transition: transform .15s ease, background .15s ease;
     }
     section[data-testid="stSidebar"] .stRadio label > div:first-child { display: none !important; }
-    section[data-testid="stSidebar"] .stRadio label p { font-size: 16px; font-weight: 500; }
-    section[data-testid="stSidebar"] .stRadio label:hover { background: rgba(255,255,255,.1); transform: translateX(-3px); }
+    section[data-testid="stSidebar"] .stRadio label p { font-size: 16px; font-weight: 600; }
+    section[data-testid="stSidebar"] .stRadio label:hover { background: var(--p1); transform: translateX(-4px); }
     section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
-        background: var(--amber); border-color: var(--amber);
-        box-shadow: 0 12px 24px -14px rgba(240,180,41,.9); }
-    section[data-testid="stSidebar"] .stRadio label:has(input:checked) * { color: var(--ink) !important; font-weight: 700; }
-    section[data-testid="stSidebar"] .stRadio label:has(input:checked)::after {
-        content: ""; position: absolute; left: 14px; top: 50%; width: 8px; height: 8px;
-        margin-top: -4px; border-radius: 50%; background: var(--ink); }
+        background: var(--violet); box-shadow: 0 5px 0 var(--violet-d); transform: translateY(-2px); }
+    section[data-testid="stSidebar"] .stRadio label:has(input:checked) * { color: #fff !important; font-weight: 700; }
     section[data-testid="stSidebar"] .stButton>button {
-        background: transparent !important; border: 1.5px solid rgba(255,255,255,.35) !important;
-        color: #fff !important; box-shadow: none;
-    }
-    section[data-testid="stSidebar"] .stButton>button:hover {
-        background: rgba(255,255,255,.1) !important; transform: none; }
+        background: #fff !important; color: var(--coral) !important; border: 2px solid var(--coral) !important;
+        box-shadow: 0 4px 0 var(--coral); }
 
     /* ---------- العناوين ---------- */
-    .page-title { font-size: 40px; font-weight: 800; color: var(--ink); margin: 0 0 4px 0; line-height: 1.2; }
+    .page-title { font-size: 42px; color: var(--ink); margin: 0 0 2px 0; line-height: 1.25; }
     .page-sub { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
     .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-    .logo { width: 56px; height: 56px; border-radius: 16px; color: var(--ink); font-size: 32px; font-weight: 800;
-            display: flex; align-items: center; justify-content: center; font-family: 'Changa', sans-serif;
-            background: var(--amber); box-shadow: 0 10px 22px -10px rgba(240,180,41,.9); }
-    .brand-name { font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .logo { width: 58px; height: 58px; border-radius: 20px; color: #fff; font-size: 34px;
+            display: flex; align-items: center; justify-content: center; background: var(--coral);
+            transform: rotate(-6deg); box-shadow: 0 6px 0 #D96A25; }
+    .brand-name { font-size: 32px; color: var(--ink); line-height: 1.1; }
     .brand-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
 
     /* ---------- البطاقات ---------- */
     .dz-card, .insight { box-sizing: border-box; }
-    .dz-card {
-        background: var(--card); border-radius: 22px; padding: 22px 24px; height: 100%;
-        border: 1px solid var(--line);
-        box-shadow: 0 12px 28px -18px rgba(10,46,37,.28);
-    }
-    .dz-title { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 14px;
+    .dz-card { background: var(--card); border-radius: 28px; padding: 22px 24px; height: 100%;
+               border: 2px solid var(--line); box-shadow: 0 6px 0 var(--line); }
+    div[data-testid="stColumn"]:nth-child(1) .dz-card, div[data-testid="column"]:nth-child(1) .dz-card { background: var(--p1); border-color: #FFC9C4; box-shadow: 0 6px 0 #FFC9C4; }
+    div[data-testid="stColumn"]:nth-child(2) .dz-card, div[data-testid="column"]:nth-child(2) .dz-card { background: var(--p2); border-color: #BDEFE2; box-shadow: 0 6px 0 #BDEFE2; }
+    div[data-testid="stColumn"]:nth-child(3) .dz-card, div[data-testid="column"]:nth-child(3) .dz-card { background: var(--p3); border-color: #FFE29A; box-shadow: 0 6px 0 #FFE29A; }
+    div[data-testid="stColumn"]:nth-child(4) .dz-card, div[data-testid="column"]:nth-child(4) .dz-card { background: var(--p4); border-color: #FFD2AE; box-shadow: 0 6px 0 #FFD2AE; }
+    .dz-title { font-size: 22px; color: var(--ink); margin-bottom: 14px; font-family: 'Lalezar', sans-serif;
                 display: flex; justify-content: space-between; align-items: center; }
-    .dz-sub { color: var(--muted); font-size: 13px; font-weight: 500; }
-    .dz-big { font-size: 44px; font-weight: 800; line-height: 1.1; color: var(--ink); }
-    .dz-delta { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px;
-                border-radius: 99px; background: #dff5ea; color: var(--emerald-d); margin-right: 8px; }
-    .dz-delta.neg { background: #fde4e1; color: var(--flag); }
-    .dz-gap { height: 16px; }
+    .dz-sub { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .dz-big { font-size: 46px; line-height: 1.1; color: var(--ink); }
+    .dz-delta { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 12px;
+                border-radius: 99px; background: var(--p2); color: #0E9F7E; margin-right: 8px; }
+    .dz-delta.neg { background: var(--p4); color: #8E1B16; }
+    .dz-gap { height: 18px; }
 
-    .fun-row { display: flex; gap: 10px; align-items: flex-end; direction: rtl; }
+    .fun-row { display: flex; gap: 12px; align-items: flex-end; direction: rtl; }
     .fun-col { flex: 1; text-align: right; }
-    .fun-label { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .fun-val { font-size: 26px; font-weight: 800; color: #b7c7bf; }
+    .fun-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .fun-val { font-size: 28px; color: #D9B8B4; }
     .fun-col.hi .fun-val { color: var(--ink); }
     .fun-track { height: 160px; display: flex; align-items: flex-end; margin-top: 8px; }
-    .fun-bar { width: 100%; border-radius: 10px 10px 0 0;
-               background: repeating-linear-gradient(135deg, var(--emerald) 0 5px, #d3eee2 5px 8px); }
-    .fun-bar.solid { background: var(--emerald); box-shadow: 0 10px 24px -10px rgba(15,138,95,.7); }
-    .fun-bar.neg { background: repeating-linear-gradient(135deg, var(--flag) 0 5px, #fbdcd9 5px 8px); }
-    .fun-col.negv .fun-val { color: var(--flag); }
+    .fun-bar { width: 100%; border-radius: 16px 16px 6px 6px; background: var(--p1); border: 2px solid #FFC2BC; box-sizing: border-box; }
+    .fun-bar.solid { background: var(--violet); border-color: var(--violet-d); box-shadow: 0 5px 0 var(--violet-d); }
+    .fun-bar.neg { background: #8E1B16; border-color: #5E100D; }
+    .fun-col.negv .fun-val { color: #8E1B16; }
 
     .sr { margin-bottom: 16px; }
-    .sr-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; color: var(--text); }
-    .sr-top b { font-weight: 700; }
-    .sr-track { height: 11px; border-radius: 99px; background: #e8efeb; overflow: hidden; }
+    .sr-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; color: var(--ink); font-weight: 600; }
+    .sr-top b { font-weight: 800; }
+    .sr-track { height: 14px; border-radius: 99px; background: rgba(255,255,255,.75); border: 2px solid var(--line); overflow: hidden; box-sizing: border-box; }
     .sr-fill { height: 100%; border-radius: 99px; }
 
     .dot-row { display: flex; gap: 8px; align-items: flex-end; height: 100px; direction: rtl; margin: 14px 0 6px; }
     .dot-col { display: flex; flex-direction: column-reverse; gap: 4px; align-items: center; flex: 1; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #cfe6da; }
-    .dot.on { background: var(--emerald); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #FFC9C4; }
+    .dot.on { background: var(--violet); }
     .dot-labs { display: flex; gap: 8px; direction: rtl; }
-    .dot-labs span { flex: 1; text-align: center; font-size: 10px; color: var(--muted); }
-    .peak { display: inline-block; font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 99px;
-            padding: 3px 12px; color: var(--text); }
+    .dot-labs span { flex: 1; text-align: center; font-size: 10px; color: var(--muted); font-weight: 600; }
+    .peak { display: inline-block; font-size: 12px; font-weight: 700; background: #fff; border: 2px solid var(--line);
+            border-radius: 99px; padding: 3px 12px; color: var(--ink); }
 
-    /* بطاقة الخلاصة: حبر داكن بنمط النجمة، رقم كهرماني */
-    .insight { border-radius: 22px; padding: 26px; height: 100%; color: #fff;
-               background: var(--ink) var(--star);
-               box-shadow: 0 18px 40px -20px rgba(10,46,37,.8); }
-    .insight .pill { display: inline-block; background: rgba(240,180,41,.18); color: var(--amber);
+    /* بطاقة الخلاصة: أصفر شمسي */
+    .insight { border-radius: 28px; padding: 26px; height: 100%; color: var(--ink); background: var(--sun);
+               border: 2px solid #E8A800; box-shadow: 0 6px 0 #E8A800; position: relative; overflow: hidden; }
+    .insight::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
+                      background: rgba(255,255,255,.35); left: -40px; bottom: -50px; }
+    .insight .pill { display: inline-block; background: #fff; color: var(--ink); font-weight: 700;
                      border-radius: 99px; padding: 3px 14px; font-size: 12px; margin-bottom: 18px; }
-    .insight .pct { font-size: 60px; font-weight: 800; line-height: 1; color: var(--amber); }
-    .insight .txt { font-size: 16px; font-weight: 700; margin-top: 12px; }
-    .insight .sub { font-size: 13px; opacity: .8; margin-top: 6px; }
+    .insight .pct { font-size: 68px; line-height: 1; color: var(--ink); }
+    .insight .txt { font-size: 16px; font-weight: 800; margin-top: 12px; }
+    .insight .sub { font-size: 13px; font-weight: 600; opacity: .75; margin-top: 6px; }
 
     /* ---------- أزرار ومدخلات ---------- */
     .stButton>button {
-        width: 100%; background: var(--ink) !important; color: #fff !important; font-weight: 700 !important;
-        border-radius: 14px !important; border: none !important; padding: 10px 22px !important;
-        box-shadow: 0 10px 20px -12px rgba(10,46,37,.7); transition: all .2s ease !important;
+        width: 100%; background: var(--violet) !important; color: #fff !important; font-weight: 700 !important;
+        border-radius: 18px !important; border: none !important; padding: 11px 22px !important;
+        box-shadow: 0 5px 0 var(--violet-d); transition: all .12s ease !important;
     }
-    .stButton>button:hover { background: var(--emerald) !important; transform: translateY(-1px); }
-    .stNumberInput input, .stTextInput input, .stTextArea textarea { border-radius: 12px !important; }
-    div[data-baseweb="input"], div[data-baseweb="select"] > div, div[data-baseweb="base-input"] {
-        border-radius: 12px !important; background: #fff !important; }
-    :focus-visible { outline: 2px solid var(--amber) !important; outline-offset: 2px; }
-    input[type="radio"], input[type="checkbox"] { accent-color: var(--emerald); }
-    .stDataFrame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
-    div[data-testid="stExpander"] { background: #fff; border-radius: 18px; border: 1px solid var(--line); }
-
+    .stButton>button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--violet-d); }
+    .stButton>button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--violet-d); }
+    .stNumberInput input, .stTextInput input, .stTextArea textarea { border-radius: 14px !important; }
+    div[data-baseweb="input"], div[data-baseweb="select"] > div, div[data-baseweb="base-input"], div[data-baseweb="textarea"] {
+        border-radius: 14px !important; background: #fff !important; border: 2px solid var(--line) !important; }
+    :focus-visible { outline: 3px solid var(--sun) !important; outline-offset: 2px; }
+    input[type="radio"], input[type="checkbox"] { accent-color: var(--violet); }
+    .stDataFrame { border-radius: 20px; overflow: hidden; border: 2px solid var(--line); }
+    div[data-testid="stExpander"] { background: #fff; border-radius: 24px; border: 2px solid var(--line); box-shadow: 0 5px 0 var(--line); }
 
     /* ---------- شريط الترحيب وبطاقات المنتجات ---------- */
-    .hero { box-sizing: border-box; border-radius: 24px; padding: 28px 30px; color: #fff; margin-bottom: 18px;
-            background: var(--ink) var(--star); display: flex; justify-content: space-between;
-            align-items: center; gap: 20px; flex-wrap: wrap; direction: rtl;
-            box-shadow: 0 18px 40px -22px rgba(10,46,37,.9); }
-    .hero .h-title { font-family: 'Changa', sans-serif; font-size: 28px; font-weight: 800; }
-    .hero .h-sub { font-size: 14px; opacity: .8; margin-top: 4px; }
-    .hero .h-num { font-family: 'Changa', sans-serif; font-size: 44px; font-weight: 800; color: var(--amber);
-                   direction: ltr; line-height: 1; }
-    .hero .h-lab { font-size: 12px; opacity: .8; margin-top: 4px; text-align: left; }
-    .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; direction: rtl; }
-    .pcard { box-sizing: border-box; background: #fff; border: 1px solid var(--line); border-radius: 20px;
-             padding: 16px; position: relative; box-shadow: 0 10px 24px -18px rgba(10,46,37,.35); }
-    .pcard .p-ico { height: 64px; border-radius: 14px; margin-bottom: 12px; display: flex; align-items: center;
-                    justify-content: center; font-family: 'Changa', sans-serif; font-size: 30px; font-weight: 800;
-                    color: var(--emerald-d); background: #e6f4ed var(--star); }
-    .pcard .p-name { font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.35; min-height: 40px; }
-    .pcard .p-price { font-family: 'Changa', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink);
-                      direction: ltr; text-align: right; margin-top: 6px; }
-    .pcard .p-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .pcard .badge { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700;
-                    padding: 3px 10px; border-radius: 99px; background: #dff5ea; color: var(--emerald-d); }
-    .pcard .badge.low { background: #fdf0cf; color: #8a6200; }
-    .pcard .badge.out { background: #fde4e1; color: var(--flag); }
+    .hero { box-sizing: border-box; border-radius: 32px; padding: 30px 32px; color: #fff; margin-bottom: 20px;
+            background: var(--violet); display: flex; justify-content: space-between; align-items: center;
+            gap: 20px; flex-wrap: wrap; direction: rtl; position: relative; overflow: hidden;
+            box-shadow: 0 8px 0 var(--violet-d); }
+    .hero::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%;
+                    background: var(--coral); left: -50px; top: -70px; opacity: .95; }
+    .hero::after { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%;
+                   background: var(--sun); left: 120px; bottom: -55px; }
+    .hero > div { position: relative; z-index: 1; }
+    .hero .h-title { font-size: 32px; }
+    .hero .h-sub { font-size: 14px; font-weight: 600; opacity: .85; margin-top: 4px; }
+    .hero .h-num { font-size: 50px; color: var(--sun); direction: ltr; line-height: 1; }
+    .hero .h-lab { font-size: 12px; font-weight: 600; opacity: .9; margin-top: 4px; text-align: left; }
+    .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; direction: rtl; }
+    .pcard { box-sizing: border-box; background: #fff; border: 2px solid var(--line); border-radius: 26px;
+             padding: 16px; position: relative; box-shadow: 0 6px 0 var(--line); transition: transform .15s ease; }
+    .pcard:hover { transform: translateY(-3px) rotate(-.6deg); }
+    .pcard .p-ico { height: 70px; border-radius: 18px; margin-bottom: 12px; display: flex; align-items: center;
+                    justify-content: center; font-size: 36px; color: var(--ink); background: var(--p1); }
+    .pcard:nth-child(5n+2) .p-ico { background: var(--p2); } .pcard:nth-child(5n+3) .p-ico { background: var(--p3); }
+    .pcard:nth-child(5n+4) .p-ico { background: var(--p4); } .pcard:nth-child(5n+5) .p-ico { background: var(--p5); }
+    .pcard .p-name { font-weight: 800; font-size: 15px; color: var(--ink); line-height: 1.35; min-height: 40px; }
+    .pcard .p-price { font-size: 26px; color: var(--violet); direction: ltr; text-align: right; margin-top: 6px; }
+    .pcard .p-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 6px; }
+    .pcard .badge { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 800;
+                    padding: 3px 10px; border-radius: 99px; background: var(--p2); color: #0E9F7E; }
+    .pcard .badge.low { background: var(--p3); color: #9A6B00; }
+    .pcard .badge.out { background: var(--p4); color: #8E1B16; }
 
     @media (max-width: 640px) {
         .block-container { padding-top: 4rem; }
-        .page-title { font-size: 30px; } .dz-big { font-size: 34px; }
-        .insight .pct { font-size: 48px; }
+        .page-title { font-size: 32px; } .dz-big { font-size: 36px; }
+        .insight .pct { font-size: 52px; } .hero .h-num { font-size: 38px; }
     }
 </style>
 """
@@ -392,9 +388,9 @@ def h(html_str: str) -> str:
     return "".join(line.strip() for line in html_str.splitlines())
 
 
-def metric_card(title: str, value: str, color: str = "#0f172a", bg: str = "#ffffff") -> str:
+def metric_card(title: str, value: str, color: str = "#2A1A19", bg: str = "#ffffff") -> str:
     return h(f"""
-        <div class="dz-card" style="background:{bg};">
+        <div class="dz-card"{"" if bg == "#ffffff" else f' style="background:{bg}"'}>
             <div class="dz-sub">{escape(title)}</div>
             <div class="dz-big" style="color:{color}; font-size:34px; margin-top:6px;" dir="ltr">{escape(value)}</div>
         </div>""")
@@ -547,9 +543,9 @@ def page_inventory():
     with k2:
         st.markdown(metric_card("إجمالي القطع", f"{int(inv_all['الكمية المتوفرة'].sum()) if not inv_all.empty else 0:,}"), unsafe_allow_html=True)
     with k3:
-        st.markdown(metric_card("قيمة المخزون", f"{stock_value:,} DA", "#0f8a5f"), unsafe_allow_html=True)
+        st.markdown(metric_card("قيمة المخزون", f"{stock_value:,} DA", "#E5322D"), unsafe_allow_html=True)
     with k4:
-        st.markdown(metric_card("منتجات قاربت على النفاد", str(low_n), "#dc2626" if low_n else "#0f172a"), unsafe_allow_html=True)
+        st.markdown(metric_card("منتجات قاربت على النفاد", str(low_n), "#8E1B16" if low_n else "#2A1A19"), unsafe_allow_html=True)
     gap()
 
     with st.expander("➕ إضافة منتج جديد إلى المخزون", expanded=True):
@@ -598,9 +594,9 @@ def page_sales():
     with s1:
         st.markdown(metric_card("طلبيات اليوم", str(int(_o["التاريخ"].astype(str).str.startswith(_today).sum()))), unsafe_allow_html=True)
     with s2:
-        st.markdown(metric_card("قيد التوصيل", str(int((_o["حالة التوصيل"] == ST_PENDING).sum())), "#f59e0b"), unsafe_allow_html=True)
+        st.markdown(metric_card("قيد التوصيل", str(int((_o["حالة التوصيل"] == ST_PENDING).sum())), "#FFB300"), unsafe_allow_html=True)
     with s3:
-        st.markdown(metric_card("نسبة التوصيل", f"{_rate:.0f}%", "#0f8a5f"), unsafe_allow_html=True)
+        st.markdown(metric_card("نسبة التوصيل", f"{_rate:.0f}%", "#E5322D"), unsafe_allow_html=True)
     with s4:
         st.markdown(metric_card("إجمالي الطلبيات", str(len(_o))), unsafe_allow_html=True)
     gap()
@@ -744,9 +740,9 @@ def page_analytics():
             ("المسلَّمة بنجاح", len(done), True),
         ]), unsafe_allow_html=True)
     with c2:
-        rows = (stripe_row("محصَّل (مسلَّم)", f"{revenue:,} DA", revenue, max(revenue + pending_value, 1), "#16a34a")
-                + stripe_row("قيد التوصيل (متوقع)", f"{pending_value:,} DA", pending_value, max(revenue + pending_value, 1), "#f59e0b")
-                + stripe_row("خسارة شحن الراجع", f"{lost_ship:,} DA", lost_ship, max(revenue + pending_value, 1), "#ec4899"))
+        rows = (stripe_row("محصَّل (مسلَّم)", f"{revenue:,} DA", revenue, max(revenue + pending_value, 1), "#0E9F7E")
+                + stripe_row("قيد التوصيل (متوقع)", f"{pending_value:,} DA", pending_value, max(revenue + pending_value, 1), "#FFB300")
+                + stripe_row("خسارة شحن الراجع", f"{lost_ship:,} DA", lost_ship, max(revenue + pending_value, 1), "#FF8A3D"))
         st.markdown(h(f'<div class="dz-card"><div class="dz-title">المداخيل</div>'
                       f'<div class="dz-big" style="margin-bottom:18px">{revenue:,} <span class="dz-sub">DA</span></div>{rows}</div>'),
                     unsafe_allow_html=True)
@@ -756,7 +752,7 @@ def page_analytics():
     by_day = dates.dt.dayofweek.value_counts().reindex(range(7), fill_value=0).tolist()
     peak_day = WEEKDAYS_AR[by_day.index(max(by_day))] if max(by_day) else "-"
     top_w = orders["الولاية"].value_counts().head(4)
-    wil_rows = "".join(stripe_row(w, f"{n} طلبية", n, int(top_w.max()), "#0f8a5f") for w, n in top_w.items())
+    wil_rows = "".join(stripe_row(w, f"{n} طلبية", n, int(top_w.max()), "#E5322D") for w, n in top_w.items())
 
     if closed == 0:
         headline, sub = "لا توجد طلبيات محسومة بعد", "حدّث حالة الطلبيات لتظهر نسبة التوصيل."
@@ -803,7 +799,7 @@ def page_analytics():
     e1, e2 = st.columns([1, 2])
     with e1:
         st.markdown(metric_card("الربح الفعلي (قبل الإعلانات)", f"{profit:,} DA",
-                                "#16a34a" if profit >= 0 else "#dc2626"), unsafe_allow_html=True)
+                                "#0E9F7E" if profit >= 0 else "#8E1B16"), unsafe_allow_html=True)
     with e2:
         if done.empty:
             st.info("لا توجد طلبيات مسلَّمة بعد لعرض أفضل المنتجات.")
@@ -837,17 +833,17 @@ def page_calculator():
     k1, k2, k3 = st.columns(3)
     with k1:
         st.markdown(metric_card("صافي الربح المتوقع لكل طلبية", f"{int(profit):,} DA",
-                                "#16a34a" if profit > 0 else "#dc2626",
-                                "#f0fdf4" if profit > 0 else "#fef2f2"), unsafe_allow_html=True)
+                                "#0E9F7E" if profit > 0 else "#8E1B16",
+                                "#DDF8F0" if profit > 0 else "#FFE9D6"), unsafe_allow_html=True)
     with k2:
         st.markdown(metric_card("ربح الطلبية المسلَّمة", f"{int(margin):,} DA"), unsafe_allow_html=True)
     with k3:
         be_txt = f"{breakeven:.0f}%" if breakeven is not None and breakeven <= 100 else "غير ممكن"
-        st.markdown(metric_card("نسبة التوصيل لتغطية التكاليف", be_txt, "#0f8a5f"), unsafe_allow_html=True)
+        st.markdown(metric_card("نسبة التوصيل لتغطية التكاليف", be_txt, "#E5322D"), unsafe_allow_html=True)
     gap()
     net_delivered = sell - buy - ship - ads
-    parts = [("تكلفة الشراء", buy, "#64748b"), ("الشحن", ship, "#f59e0b"),
-             ("الإعلانات", ads, "#e11d48"), ("صافي ربح الطلبية المسلَّمة", max(net_delivered, 0), "#0f8a5f")]
+    parts = [("تكلفة الشراء", buy, "#A58985"), ("الشحن", ship, "#FFB300"),
+             ("الإعلانات", ads, "#FF8A3D"), ("صافي ربح الطلبية المسلَّمة", max(net_delivered, 0), "#E5322D")]
     rows = "".join(stripe_row(lbl, f"{int(v):,} DA", v, max(sell, 1), c) for lbl, v, c in parts)
     st.markdown(h(f'<div class="dz-card"><div class="dz-title">أين يذهب سعر البيع؟ <span class="dz-sub" dir="ltr">{int(sell):,} DA</span></div>{rows}'
                   f'<div class="dz-sub">لكل طلبية مسلَّمة، قبل احتساب خسارة الراجع.</div></div>'), unsafe_allow_html=True)
