@@ -50,14 +50,23 @@ CUSTOM_CSS = """
     section[data-testid="stSidebar"] * { color: #e7f3ee; }
     section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 { color: #fff !important; }
+    section[data-testid="stSidebar"] .stRadio > label p { font-size: 12px; opacity: .6; letter-spacing: 0; }
+    section[data-testid="stSidebar"] .stRadio [role="radiogroup"] { gap: 6px; }
     section[data-testid="stSidebar"] .stRadio label {
-        padding: 10px 14px; border-radius: 14px; margin-bottom: 4px; width: 100%;
-        transition: background .15s ease;
+        padding: 13px 16px; border-radius: 16px; width: 100%; cursor: pointer; position: relative;
+        background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+        transition: background .15s ease, transform .15s ease;
     }
-    section[data-testid="stSidebar"] .stRadio label:hover { background: rgba(255,255,255,.07); }
+    section[data-testid="stSidebar"] .stRadio label > div:first-child { display: none !important; }
+    section[data-testid="stSidebar"] .stRadio label p { font-size: 16px; font-weight: 500; }
+    section[data-testid="stSidebar"] .stRadio label:hover { background: rgba(255,255,255,.1); transform: translateX(-3px); }
     section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
-        background: var(--amber); }
+        background: var(--amber); border-color: var(--amber);
+        box-shadow: 0 12px 24px -14px rgba(240,180,41,.9); }
     section[data-testid="stSidebar"] .stRadio label:has(input:checked) * { color: var(--ink) !important; font-weight: 700; }
+    section[data-testid="stSidebar"] .stRadio label:has(input:checked)::after {
+        content: ""; position: absolute; left: 14px; top: 50%; width: 8px; height: 8px;
+        margin-top: -4px; border-radius: 50%; background: var(--ink); }
     section[data-testid="stSidebar"] .stButton>button {
         background: transparent !important; border: 1.5px solid rgba(255,255,255,.35) !important;
         color: #fff !important; box-shadow: none;
